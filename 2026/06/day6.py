@@ -66,6 +66,7 @@ for layer in nx.bfs_layers(graph, corners):
 # The center is the only light in the final layer of an odd square grid.
 print("Part 1: %s" % last_layer[0])
 
+
 # part 2, find coordinates of specific node, with rotation/flipping
 
 # The example uses zero-based coordinates from the top left of the printed grid.
@@ -76,25 +77,5 @@ else:
     target_light = 2026
     anchors = {1: (47, 30), 2: (29, 59), 3: (56, 35)}
 
-if target_light in graph:
-    # Shortest paths in the grid give Manhattan distances to the anchors.
-    distances = nx.single_source_shortest_path_length(graph, target_light)
-
-    # The distance to light 1 bounds the search along both axes.
-    anchor_x, anchor_y = anchors[1]
-    radius = distances[1]
-    candidates = set()
-    for x in range(anchor_x - radius, anchor_x + radius + 1):
-        for y in range(anchor_y - radius, anchor_y + radius + 1):
-            if all(
-                abs(x - ax) + abs(y - ay) == distances[light]
-                for light, (ax, ay) in anchors.items()
-            ):
-                candidates.add((x, y))
-
-    if len(candidates) > 1:
-        # Distances alone can tie. Keep positions consistent with the grid and anchors.
-        candidates.intersection_update(oriented_targets(graph, corners, anchors, target_light))
-
-    for x, y in sorted(candidates):
-        print("Part 2: %s,%s" % (x, y))
+for x, y in oriented_targets(graph, corners, anchors, target_light):
+    print("Part 2: %s,%s" % (x, y))
