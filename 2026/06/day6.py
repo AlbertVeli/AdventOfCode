@@ -72,7 +72,7 @@ print("Part 1: %s" % last_layer[0])
 # The example uses zero-based coordinates from the top left of the printed grid.
 if inp == "example.txt":
     target_light = 7
-    anchors = {1: (0, 1), 2: (2, 0), 3: (0, 2)}
+    anchors = {1: (11, 20), 2: (10, 22), 3: (12, 20)}
 else:
     target_light = 2026
     anchors = {1: (47, 30), 2: (29, 59), 3: (56, 35)}
